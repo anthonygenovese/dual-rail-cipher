@@ -16,11 +16,11 @@ Small tracked label, exact: Dual rail
 
 Verbatim sample to render, exact spelling, exact capitals, exact spaces, wrapping onto two lines if needed so every word stays fully visible:
 
-Anthony warned Elon on a low raw night that dragon L and GAM would answer na when OOOOOOO appeared.
+Anthony warned Elon on a lo ra night that dragon EL and GAM would answer na when TOOOOOOO appeared.
 
-Spell these tokens exactly as written: Anthony, Elon, on, low, raw, dragon, a single capital L, GAM in capitals, na, and OOOOOOO as exactly seven capital O characters. Do not turn L into two. Do not turn GAM into TOO. Do not turn low into no. Do not turn Elon into Enon. Do not turn on into ol. Do not add bubbles. Do not write gam ken. Do not write gam can.
+Spell these tokens exactly as written: Anthony, Elon, on, lo, ra, dragon, EL as capital E then capital L, GAM in capitals, na, and TOOOOOOO as a capital T followed by exactly seven capital O characters. Do not turn EL into TO. Do not turn GAM into TOO. Do not turn lo into no. Do not turn Elon into Enon. Do not turn on into ol. Do not add bubbles. Do not write gam ken. Do not write gam can.
 
 Canonical sample (this is the sentence on screen):
-Anthony warned Elon on a low raw night that dragon L and GAM would answer na when OOOOOOO appeared.
+Anthony warned Elon on a lo ra night that dragon EL and GAM would answer na when TOOOOOOO appeared.
 
 All rendered text must be crisp, sharply focused, high-contrast, accurately spelled, and completely legible. No warped letters, no blur, no extra words, no watermark, no phone bezel, no browser chrome. Near-black background (#070708), charcoal card (#101013), quiet editorial light.

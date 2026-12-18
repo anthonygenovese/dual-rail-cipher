@@ -17,7 +17,7 @@ Exact visible text, spelled perfectly, nothing else:
 - Placeholder in the text lane, muted gray: Type a sentence
 
 Canonical sample, REFERENCE ONLY — do not render this sentence in this frame:
-Anthony warned Elon on a low raw night that dragon L and GAM would answer na when OOOOOOO appeared.
+Anthony warned Elon on a lo ra night that dragon EL and GAM would answer na when TOOOOOOO appeared.
 
 The image is a share card of the prompt box itself, not a screenshot chrome dump, not a phone mockup, not a desktop browser window. No buttons, no table, no watermark, no logo lockup, no extra words.
 
