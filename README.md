@@ -28,8 +28,10 @@ Longest match wins on the forward pass, so `dragon` becomes `devil` instead of b
 | `EL` | `TO` | color-swap | forward | Red `#ff4d4f`. `E-L` maps to `T-O`, two letters, not `TOO` |
 | `GAM` | `TOO` | color-swap | forward | Red letters |
 | `TOOOOOOO` | `gam ken` | bubble | forward | Rare-case demonstration: `T` plus exactly seven O's fire a bubble spelled `gam ken` (G-A-M space K-E-N) |
+| `OR` | `light` | color-swap | forward | Case-sensitive uppercase swap. |
+| `ED` | `testimony` | color-swap | forward | Sometimes also maps to witness. |
 
-The preloaded sample fires every row at once:
+The preloaded sample fires every row except the case-sensitive `OR` and `ED` pairs, which are not in that sentence:
 
 `Anthony warned Elon on a lo ra night that dragon EL and GAM would answer na when TOOOOOOO appeared.`
 
