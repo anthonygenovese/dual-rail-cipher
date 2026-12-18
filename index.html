@@ -468,7 +468,7 @@
           <button type="button" id="reset-rules">Reset defaults</button>
         </div>
       </div>
-      <p class="hint">Longest match wins. A one-letter pattern such as L matches the whole word only, so a lowercase l stays put. A run of identical letters such as OOOOOOO matches that exact run. Backward rules scan each word reversed.</p>
+      <p class="hint">Longest match wins, so dragon stays intact instead of being sliced by ra, and Elon stays intact instead of being sliced by on. EL recolors to TO, two letters, not TOO. TOOOOOOO is a T followed by exactly seven O's and does not fire inside a longer run. Backward rules scan each word reversed.</p>
       <div class="table-wrap">
         <table>
           <caption class="sr">Editable substitution rules</caption>
@@ -495,10 +495,11 @@
      * Dual-rail parser.
      *
      * Forward pass: case-sensitive, longest-match-first inside each ASCII letter run.
-     * A one-letter pattern matches only when it is the entire word ("L", not the
-     * leading L in "London", and not a lowercase "l").
-     * A pattern made of one repeated character matches that exact run, so
-     * "OOOOOOO" does not fire inside a longer or shorter string of O's.
+     * A one-letter pattern matches only when it is the entire word.
+     * A trailing run of one letter must be exact, so "TOOOOOOO" (T plus seven O's,
+     * eight characters) does not fire inside a longer run such as "TOOOOOOOO"
+     * (eight O's). A pattern made of one repeated character is bounded on both
+     * sides, so that run does not fire inside a longer or shorter string.
      *
      * Backward pass: reverse each word, longest-match-first against backward and
      * both rules, then map the hit onto the original letters. Those hits carry
@@ -507,19 +508,19 @@
      * Bubble hits keep the source word on the text rail and put `to` in the bubble.
      * Color-swap hits replace the source with `to` inline.
      */
-    const SAMPLE = "Anthony warned Elon on a low raw night that dragon L and GAM would answer na when OOOOOOO appeared.";
+    const SAMPLE = "Anthony warned Elon on a lo ra night that dragon EL and GAM would answer na when TOOOOOOO appeared.";
 
     const DEFAULT_RULES = [
-      { id: "low", from: "low", to: "no", mode: "color-swap", direction: "forward", color: "#3ee0c3", style: "default", note: "Letter swap. Longer match, so the word is not sliced." },
-      { id: "raw", from: "raw", to: "evil", mode: "bubble", direction: "forward", color: "#ffffff", style: "default", note: "iMessage bubble. Lowercase evil." },
+      { id: "lo", from: "lo", to: "no", mode: "color-swap", direction: "forward", color: "#3ee0c3", style: "default", note: "Letter swap. Recolor the word." },
+      { id: "ra", from: "ra", to: "evil", mode: "bubble", direction: "forward", color: "#ffffff", style: "default", note: "iMessage bubble. Lowercase evil." },
       { id: "on", from: "on", to: "ol", mode: "color-swap", direction: "forward", color: "#3ee0c3", style: "default", note: "Yields to longer matches such as Elon and dragon." },
-      { id: "dragon", from: "dragon", to: "devil", mode: "bubble", direction: "forward", color: "#ffffff", style: "default", note: "Bubble rail. Same family as raw to evil." },
+      { id: "dragon", from: "dragon", to: "devil", mode: "bubble", direction: "forward", color: "#ffffff", style: "default", note: "Bubble rail. Same family as ra to evil." },
       { id: "elon", from: "Elon", to: "Enon", mode: "color-swap", direction: "forward", color: "#3ee0c3", style: "default", note: "Longest match wins over on to ol." },
       { id: "anthony", from: "Anthony", to: "Ant-holy", mode: "bubble", direction: "forward", color: "#f4e4c4", style: "signature", note: "Signature bubble." },
       { id: "an", from: "an", to: "na", mode: "color-swap", direction: "backward", color: "#3ee0c3", style: "default", note: "Backward scan. na / not available → North America." },
-      { id: "L", from: "L", to: "two", mode: "color-swap", direction: "forward", color: "#ff4d4f", style: "default", note: "Red. Case-sensitive whole word. Lowercase l is left alone." },
+      { id: "EL", from: "EL", to: "TO", mode: "color-swap", direction: "forward", color: "#ff4d4f", style: "default", note: "Red #ff4d4f. E-L maps to T-O, two letters, not TOO." },
       { id: "gam", from: "GAM", to: "TOO", mode: "color-swap", direction: "forward", color: "#ff4d4f", style: "default", note: "Red letters." },
-      { id: "sevens", from: "OOOOOOO", to: "gam ken", mode: "bubble", direction: "forward", color: "#ffffff", style: "default", note: "Rare-case demonstration. Exactly seven O's." }
+      { id: "sevens", from: "TOOOOOOO", to: "gam ken", mode: "bubble", direction: "forward", color: "#ffffff", style: "default", note: "Rare-case demonstration. T followed by exactly seven O's." }
     ];
 
     const sourceEl = document.getElementById("source");
@@ -561,11 +562,11 @@
       if (rule.from.length === 1) {
         return index === 0 && end === word.length;
       }
-      if (/^(.)\1+$/.test(rule.from)) {
-        const ch = rule.from[0];
-        if (index > 0 && word[index - 1] === ch) return false;
-        if (end < word.length && word[end] === ch) return false;
-      }
+      const last = rule.from[rule.from.length - 1];
+      let trail = 1;
+      while (trail < rule.from.length && rule.from[rule.from.length - 1 - trail] === last) trail += 1;
+      if (trail >= 2 && end < word.length && word[end] === last) return false;
+      if (trail === rule.from.length && index > 0 && word[index - 1] === last) return false;
       return true;
     }
 
