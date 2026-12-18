@@ -42,7 +42,22 @@ Load sample 2 preloads `Chef EL served slow ramen in crisp sleet, then yelled TO
 Five 4:5 share cards tell one pass through the prompt box, for X and Instagram. Each file is an image-generation prompt (Grok Imagine or Midjourney) with YAML frontmatter. The rendered sentence is the sample above.
 
 01. **Blank box.** The dark dual-rail prompt box is empty, caret blinking, waiting. [`carousel/01-blank-box.md`](carousel/01-blank-box.md)
+
+   ![A dark dual-rail prompt card with an empty input line, a blinking caret, and the label Dual rail, waiting for a sentence.](images/01-blank-box.png)
+
 02. **Typing.** The verbatim sample is being typed in, still plain, with no rules fired. [`carousel/02-typing.md`](carousel/02-typing.md)
+
+   ![A dark prompt box showing the full sample sentence being typed in plain white text, with a caret at the end and no cipher colors or bubbles yet.](images/02-typing.png)
+
 03. **Swaps firing.** Inline swaps light up: red `EL` → `TO`, red `GAM` → `TOO`, `lo` → `no`, `on` → `ol`, `Elon` → `Enon`, and the backward `an` → `na` mark. [`carousel/03-swaps-firing.md`](carousel/03-swaps-firing.md)
+
+   ![The dark prompt box with inline color swaps lit: red TO, red TOO, mint no, ol, and Enon, plus a backward na mark. Bubble words are still plain.](images/03-swaps-firing.png)
+
 04. **Bubble rail.** iMessage bubbles rise above their anchors: lowercase `evil` over `ra`, `devil` over `dragon`, and signature `Ant-holy` over `Anthony`. [`carousel/04-bubble-rail.md`](carousel/04-bubble-rail.md)
+
+   ![Dark dual-rail card with iMessage bubbles reading evil, devil, and signature Ant-holy floating directly above ra, dragon, and Anthony.](images/04-bubble-rail.png)
+
 05. **gam ken reveal.** The finished dual rail, with the `T` plus seven O's trigger opening a `gam ken` bubble and a small griffin emblem. [`carousel/05-gam-ken-reveal.md`](carousel/05-gam-ken-reveal.md)
+
+   ![Finished dark dual-rail card with every swap and bubble lit, including a gam ken bubble above a T followed by seven O's and a small gold griffin emblem.](images/05-gam-ken-reveal.png)
+
