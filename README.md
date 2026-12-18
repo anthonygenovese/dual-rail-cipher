@@ -33,6 +33,8 @@ The preloaded sample fires every row at once:
 
 `Anthony warned Elon on a lo ra night that dragon EL and GAM would answer na when TOOOOOOO appeared.`
 
+Load sample 2 preloads `Chef EL served slow ramen in crisp sleet, then yelled TOOOOOOO!`, firing `EL` → `TO`, `lo` → `no` (`slow` → `snow`), an `evil` bubble over `ra` in `ramen`, and `TOOOOOOO` → `gam ken`.
+
 ## Carousel
 
 Five 4:5 share cards tell one pass through the prompt box, for X and Instagram. Each file is an image-generation prompt (Grok Imagine or Midjourney) with YAML frontmatter. The rendered sentence is the sample above.

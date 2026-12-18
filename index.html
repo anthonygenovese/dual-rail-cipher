@@ -440,7 +440,10 @@
     <section class="card" id="input-card">
       <div class="card-head">
         <h2>Input</h2>
-        <button type="button" id="load-sample">Load sample</button>
+        <div class="actions">
+          <button type="button" id="load-sample">Load sample</button>
+          <button type="button" id="load-sample-2">Load sample 2</button>
+        </div>
       </div>
       <label class="sr" for="source">Cipher input</label>
       <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="Type a sentence. The rails update as you write."></textarea>
@@ -509,6 +512,7 @@
      * Color-swap hits replace the source with `to` inline.
      */
     const SAMPLE = "Anthony warned Elon on a lo ra night that dragon EL and GAM would answer na when TOOOOOOO appeared.";
+    const SAMPLE_2 = "Chef EL served slow ramen in crisp sleet, then yelled TOOOOOOO!";
 
     const DEFAULT_RULES = [
       { id: "lo", from: "lo", to: "no", mode: "color-swap", direction: "forward", color: "#3ee0c3", style: "default", note: "Letter swap. Recolor the word." },
@@ -950,6 +954,15 @@
       setActive(0);
     });
 
+    document.getElementById("load-sample-2").addEventListener("click", () => {
+      sourceEl.value = SAMPLE_2;
+      caretSync = true;
+      renderStream();
+      sourceEl.focus();
+      sourceEl.setSelectionRange(0, 0);
+      setActive(0);
+    });
+
     document.getElementById("add-rule").addEventListener("click", () => {
       const rules = readRules();
       rules.push({
@@ -978,6 +991,7 @@
     window.DualRail = {
       parse,
       SAMPLE,
+      SAMPLE_2,
       DEFAULT_RULES,
       readRules
     };
