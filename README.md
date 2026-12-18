@@ -1,2 +1,44 @@
 # dual-rail-cipher
-Word cipher playground with dual rails: forward substitution swaps (low→no, raw→evil) with color shifts, iMessage-style bubble rail for special replacements, editable live dictionary, and backward-scan pass (an→na). Visitors load their own cipher pairs and test hidden meanings.
+
+Dual-rail cipher is a zero-dependency word-cipher playground in one card. A forward pass swaps matching words in place and recolors them, while a second rail floats iMessage-style bubbles above the words they belong to. The dictionary is editable live, and a backward scan reverses each word before matching so a form like `na` can surface `an` → `na` (not available → North America).
+
+## Run
+
+Open `index.html` directly, or serve the folder with one command:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000`. There is no build step, so the same file works on GitHub Pages.
+
+## Default rules
+
+Longest match wins on the forward pass, so `low` stays intact and `Elon` becomes `Enon` instead of being sliced by `on` → `ol`. `L` is a case-sensitive whole word (a lowercase `l` in ordinary prose is left alone). `OOOOOOO` matches a run of exactly seven O's.
+
+| From | To | Mode | Direction | Notes |
+| --- | --- | --- | --- | --- |
+| `low` | `no` | color-swap | forward | Swap the letters and recolor the word |
+| `raw` | `evil` | bubble | forward | iMessage-style bubble, lowercase `evil` |
+| `on` | `ol` | color-swap | forward | Yields to longer matches such as `Elon` and `dragon` |
+| `dragon` | `devil` | bubble | forward | Bubble rail, same family as `raw` → `evil` |
+| `Elon` | `Enon` | color-swap | forward | Longest match beats `on` → `ol` |
+| `Anthony` | `Ant-holy` | bubble | forward | Signature-style bubble |
+| `an` | `na` | color-swap | backward | Backward scan. `na` / not available → North America |
+| `L` | `two` | color-swap | forward | Red text. Case-sensitive whole word, so lowercase `l` is not rewritten |
+| `GAM` | `TOO` | color-swap | forward | Red letters |
+| `OOOOOOO` | `gam ken` | bubble | forward | Rare-case demonstration: exactly seven O's fire a bubble spelled `gam ken` (G-A-M space K-E-N) |
+
+The preloaded sample fires every row at once:
+
+`Anthony warned Elon on a low raw night that dragon L and GAM would answer na when OOOOOOO appeared.`
+
+## Carousel
+
+Five 4:5 share cards tell one pass through the prompt box, for X and Instagram. Each file is an image-generation prompt (Grok Imagine or Midjourney) with YAML frontmatter. The rendered sentence is the sample above.
+
+01. **Blank box.** The dark dual-rail prompt box is empty, caret blinking, waiting. [`carousel/01-blank-box.md`](carousel/01-blank-box.md)
+02. **Typing.** The verbatim sample is being typed in, still plain, with no rules fired. [`carousel/02-typing.md`](carousel/02-typing.md)
+03. **Swaps firing.** Inline swaps light up: red `L` → `two`, red `GAM` → `TOO`, `low` → `no`, `on` → `ol`, `Elon` → `Enon`, and the backward `an` → `na` mark. [`carousel/03-swaps-firing.md`](carousel/03-swaps-firing.md)
+04. **Bubble rail.** iMessage bubbles rise above their anchors: lowercase `evil` over `raw`, `devil` over `dragon`, and signature `Ant-holy` over `Anthony`. [`carousel/04-bubble-rail.md`](carousel/04-bubble-rail.md)
+05. **gam ken reveal.** The finished dual rail, with the rare seven-O trigger opening a `gam ken` bubble and a small griffin emblem. [`carousel/05-gam-ken-reveal.md`](carousel/05-gam-ken-reveal.md)
